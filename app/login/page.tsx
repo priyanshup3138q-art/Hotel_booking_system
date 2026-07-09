@@ -59,12 +59,9 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <button
-                type="submit"
-                className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition"
-              >
-                Sign In
-              </button>
+              <a href="/login" className="bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium text-sm hover:bg-indigo-700 transition inline-block">
+  Login
+</a>
             </div>
           </form>
         </div>
