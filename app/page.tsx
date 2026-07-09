@@ -3,9 +3,12 @@
 import React, { useState } from 'react';
 
 export default function HomePage() {
-  // Real-time state management for filtering
+  // States for filtering and Login Modal
   const [location, setLocation] = useState('');
   const [roomType, setRoomType] = useState('');
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   // Sample data for Banaras and Haridwar hotels
   const allHotels = [
@@ -35,16 +38,25 @@ export default function HomePage() {
     }
   ];
 
-  // Filtering logic based on user selection
+  // Filtering logic
   const filteredHotels = allHotels.filter(hotel => {
     const matchLocation = location === '' || hotel.location === location;
     const matchType = roomType === '' || hotel.type === roomType;
     return matchLocation && matchType;
   });
 
-  // Booking action handler (Assignment Rule for feedback)
+  // Booking handler
   const handleBooking = (hotelName: string) => {
     alert(`🎉 Success! Your booking request for "${hotelName}" has been received. Transparency log updated.`);
+  };
+
+  // Login submit handler
+  const handleLoginSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email && password) {
+      alert(`👋 Welcome back! Authentication successful.`);
+      setIsLoginOpen(false); // Close modal after success
+    }
   };
 
   return (
@@ -53,7 +65,10 @@ export default function HomePage() {
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <h1 className="text-xl font-bold text-indigo-600 tracking-tight">KashiHaridwar Stay</h1>
-          <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium text-sm hover:bg-indigo-700 transition">
+          <button 
+            onClick={() => setIsLoginOpen(true)} 
+            className="bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium text-sm hover:bg-indigo-700 transition"
+          >
             Login
           </button>
         </div>
@@ -102,7 +117,6 @@ export default function HomePage() {
         {/* Hotels Grid */}
         <h2 className="text-lg font-bold mb-6 text-gray-800">Available Hotels</h2>
         
-        {/* Handle Empty State (Assignment Rule) */}
         {filteredHotels.length === 0 ? (
           <div className="text-center py-12 bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
             <h3 className="text-md font-semibold text-gray-600 mb-1">No hotels found</h3>
@@ -141,6 +155,54 @@ export default function HomePage() {
           </div>
         )}
       </main>
+
+      {/* DYNAMIC LOGIN MODAL (POPUP) */}
+      {isLoginOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 animate-fadeIn">
+          <div className="bg-white rounded-xl shadow-lg border border-gray-200 max-w-md w-full p-6 relative">
+            <button 
+              onClick={() => setIsLoginOpen(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-lg"
+            >
+              ✕
+            </button>
+            <div className="mb-6 text-center">
+              <h2 className="text-2xl font-bold text-gray-900">Sign In</h2>
+              <p className="text-xs text-gray-500 mt-1">Access Secure User & Admin Dashboard Logs</p>
+            </div>
+            <form className="space-y-4" onSubmit={handleLoginSubmit}>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@example.com"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-indigo-500 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-indigo-500 text-sm"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full py-2 bg-indigo-600 text-white rounded-md font-medium text-sm hover:bg-indigo-700 transition mt-2"
+              >
+                Sign In
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
